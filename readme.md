@@ -77,10 +77,7 @@
 /ai # models & inference scripts
 /dashboard # Next.js doctor/govt UI
 /assets # demo GIFs, logos, screenshots
-README.md
 
-shell
-Copy code
 
 ### Backend (example)
 ```bash
@@ -89,15 +86,15 @@ npm install
 # set env: DB_URL, ABHA_CLIENT_ID, S3 creds, JWT_SECRET, LIBRETRANSLATE_URL
 npm run start:dev
 Mobile (Flutter)
-bash
-Copy code
+```
+``` bash
 cd mobile
 flutter pub get
 flutter run
 🔁 Useful Code Snippets
 1) Generate QR (Node.js example using qrcode)
-javascript
-Copy code
+```
+``` bash
 // backend/src/utils/qrcode.js
 const QRCode = require('qrcode');
 
@@ -108,11 +105,10 @@ async function genQR(text) {
     throw err;
   }
 }
-
+```
 module.exports = { genQR };
 2) LibreTranslate simple POST (curl)
-bash
-Copy code
+
 curl -X POST "https://libretranslate.com/translate" \
   -H "Content-Type: application/json" \
   -d '{"q":"Hello, how are you?","source":"en","target":"ml","format":"text"}'
@@ -172,8 +168,6 @@ Record screen (OBS / QuickTime / ScreenToGif) for: QR-scan flow (6s), offline en
 
 Convert to GIF optimized:
 
-bash
-Copy code
 ffmpeg -i demo.mp4 -vf "scale=720:-1" -r 12 -f gif demo.gif
 gifsicle -O3 demo.gif -o demo-optimized.gif
 Put GIFs in assets/ and reference them above.
